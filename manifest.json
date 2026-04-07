@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Lovart Quick Presets",
-  "version": "1.6.0",
-  "description": "Lovart.ai 快捷指令选择器 - 减少重复打字，提升视频生成效率",
+  "version": "1.6.1",
+  "description": "Lovart.ai 快捷指令选择器 - 减少重复打字，提升图片视频生成效率",
   "permissions": [
     "storage"
   ],

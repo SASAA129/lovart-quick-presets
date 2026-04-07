@@ -109,11 +109,6 @@ lovart-quick-presets/
 ├── styles.css         # 弹窗样式
 ├── popup.html         # 设置页面
 ├── popup.js           # 设置页面脚本
-├── icons/             # 扩展图标
-│   ├── icon-16.png
-│   ├── icon-32.png
-│   ├── icon-48.png
-│   └── icon-128.png
 ├── LICENSE            # MIT 开源协议
 └── README.md          # 使用说明
 ```
