@@ -1,6 +1,6 @@
 # Lovart Quick Presets
 
-> Lovart.ai 快捷指令选择器 - 减少重复打字，提升视频生成效率
+> Lovart.ai 快捷指令选择器 - 减少重复打字，提升图片视频生成效率
 
 ## 功能特性
 
