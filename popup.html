@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lovart Quick Presets 设置</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+      background: #000;
+      color: #fff;
+      padding: 12px;
+      min-width: 240px;
+      transition: background 0.2s, color 0.2s;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* 纯白浅色主题 */
+    body.light-theme {
+      background: #fff;
+      color: #000;
+    }
+
+    h1 {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+      color: #fff;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .light-theme h1 {
+      color: #000;
+    }
+
+    .description {
+      font-size: 10px;
+      color: #666;
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .light-theme .description {
+      color: #999;
+    }
+
+    /* 顶部按钮 */
+    .top-buttons {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 4px;
+    }
+
+    .top-btn {
+      width: 24px;
+      height: 24px;
+      background: transparent;
+      border: 1px solid #333;
+      border-radius: 0;
+      color: #888;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .light-theme .top-btn {
+      border-color: #ccc;
+      color: #999;
+    }
+
+    .top-btn:hover {
+      background: #222;
+      color: #fff;
+    }
+
+    .light-theme .top-btn:hover {
+      background: #f5f5f5;
+      color: #000;
+    }
+
+    /* 配置区域 */
+    .config-section {
+      margin-bottom: 12px;
+    }
+
+    .config-title {
+      font-size: 8px;
+      font-weight: 500;
+      color: #666;
+      margin-bottom: 6px;
+      padding-bottom: 3px;
+      border-bottom: 1px solid #222;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .light-theme .config-title {
+      color: #999;
+      border-color: #eee;
+    }
+
+    /* 触发模式选择 */
+    .trigger-mode-options {
+      display: flex;
+      gap: 4px;
+    }
+
+    .trigger-mode-btn {
+      flex: 1;
+      padding: 6px;
+      background: transparent;
+      border: 1px solid #333;
+      border-radius: 0;
+      color: #888;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .light-theme .trigger-mode-btn {
+      border-color: #ccc;
+      color: #999;
+    }
+
+    .trigger-mode-btn:hover {
+      background: #222;
+      color: #fff;
+    }
+
+    .light-theme .trigger-mode-btn:hover {
+      background: #f5f5f5;
+      color: #000;
+    }
+
+    .trigger-mode-btn.active {
+      background: #fff;
+      border-color: #fff;
+      color: #000;
+    }
+
+    .light-theme .trigger-mode-btn.active {
+      background: #000;
+      border-color: #000;
+      color: #fff;
+    }
+
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .preset-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 6px;
+      background: transparent;
+      border: 1px solid #222;
+      border-radius: 0;
+      transition: border-color 0.15s;
+    }
+
+    .light-theme .preset-item {
+      border-color: #ddd;
+    }
+
+    .preset-item:hover {
+      border-color: #555;
+    }
+
+    .light-theme .preset-item:hover {
+      border-color: #aaa;
+    }
+
+    .drag-handle {
+      flex-shrink: 0;
+      width: 10px;
+      height: 14px;
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      opacity: 0.3;
+    }
+
+    .drag-handle:hover {
+      opacity: 0.6;
+    }
+
+    .drag-handle::before,
+    .drag-handle::after {
+      content: '';
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .preset-number {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      background: transparent;
+      border: 1px solid #444;
+      color: #888;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .light-theme .preset-number {
+      border-color: #ccc;
+      color: #999;
+    }
+
+    .preset-item input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      outline: none;
+      padding: 2px 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .light-theme .preset-item input {
+      color: #000;
+    }
+
+    .preset-item input::placeholder {
+      color: #444;
+    }
+
+    .light-theme .preset-item input::placeholder {
+      color: #999;
+    }
+
+    .preset-item .delete-btn {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      background: transparent;
+      border: none;
+      color: #666;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preset-item .delete-btn:hover {
+      color: #ff4444;
+    }
+
+    .preset-item.dragging {
+      opacity: 0.5;
+    }
+
+    .preset-item.drag-over {
+      border-top: 1px solid #fff;
+    }
+
+    .preset-item.drag-over-bottom {
+      border-bottom: 1px solid #fff;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 6px;
+      margin-top: 8px;
+      background: transparent;
+      border: 1px solid #333;
+      border-radius: 0;
+      color: #fff;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .add-btn:hover {
+      background: #222;
+    }
+
+    .light-theme .add-btn {
+      border-color: #ccc;
+      color: #000;
+    }
+
+    .light-theme .add-btn:hover {
+      background: #f5f5f5;
+    }
+
+    .save-btn {
+      width: 100%;
+      padding: 8px;
+      margin-top: 10px;
+      background: #fff;
+      border: none;
+      border-radius: 0;
+      color: #000;
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .save-btn:hover {
+      background: #e0e0e0;
+    }
+
+    .light-theme .save-btn {
+      background: #000;
+      color: #fff;
+    }
+
+    .light-theme .save-btn:hover {
+      background: #333;
+    }
+
+    .reset-btn {
+      width: 100%;
+      padding: 5px;
+      margin-top: 4px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      color: #666;
+      font-size: 9px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      color: #fff;
+    }
+
+    .light-theme .reset-btn:hover {
+      color: #000;
+    }
+
+    .import-export-section {
+      display: flex;
+      gap: 4px;
+      margin-top: 8px;
+    }
+
+    .export-btn, .import-btn {
+      flex: 1;
+      padding: 6px;
+      background: transparent;
+      border: 1px solid #333;
+      border-radius: 0;
+      color: #888;
+      font-size: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .export-btn:hover, .import-btn:hover {
+      background: #222;
+      color: #fff;
+    }
+
+    .light-theme .export-btn,
+    .light-theme .import-btn {
+      border-color: #ccc;
+      color: #999;
+    }
+
+    .light-theme .export-btn:hover,
+    .light-theme .import-btn:hover {
+      background: #f5f5f5;
+      color: #000;
+    }
+
+    #fileInput {
+      display: none;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 9px;
+      color: #666;
+      text-align: center;
+    }
+
+    .status.success {
+      color: #888;
+    }
+
+    .version {
+      margin-top: 10px;
+      font-size: 8px;
+      color: #444;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部按钮组 -->
+  <div class="top-buttons">
+    <button class="top-btn" id="themeToggle" title="切换主题">◐</button>
+  </div>
+
+  <h1>Lovart Quick Presets</h1>
+  <p class="description">拖拽排序 · 快捷指令</p>
+
+  <!-- 配置区域 -->
+  <div class="config-section">
+    <div class="config-title">触发模式</div>
+    <div class="trigger-mode-options">
+      <button class="trigger-mode-btn active" data-mode="hover" id="modeHover">
+        悬停
+      </button>
+      <button class="trigger-mode-btn" data-mode="click" id="modeClick">
+        点击
+      </button>
+    </div>
+  </div>
+
+  <div class="config-title">指令</div>
+  <div class="preset-list" id="presetList"></div>
+
+  <button class="add-btn" id="addBtn">+ 添加</button>
+  <button class="save-btn" id="saveBtn">保存</button>
+  <button class="reset-btn" id="resetBtn">重置</button>
+
+  <!-- 导入导出 -->
+  <div class="import-export-section">
+    <button class="export-btn" id="exportBtn">导出</button>
+    <button class="import-btn" id="importBtn">导入</button>
+  </div>
+
+  <input type="file" id="fileInput" accept=".json">
+
+  <p class="status" id="status"></p>
+  <p class="version">v1.6.1</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>

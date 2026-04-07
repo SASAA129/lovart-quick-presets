@@ -1,0 +1,192 @@
+/* Lovart Quick Presets v1.6.1 - 极简黑白风格 */
+
+/* 面板 - 纯黑背景，白色文字，极简设计 */
+.lovart-presets-panel {
+  position: fixed;
+  z-index: 9999;
+  background: #000000;
+  border: 1px solid #333;
+  border-radius: 0;
+  padding: 0;
+  min-width: 120px;
+  max-width: 160px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  font-size: 11px;
+  display: none;
+  animation: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.lovart-presets-panel.visible {
+  display: block;
+}
+
+/* 搜索框容器 - 无边框 */
+.lovart-search-container {
+  padding: 4px 6px;
+  border-bottom: 1px solid #222;
+}
+
+/* 搜索框 - 纯黑背景，白色文字，无边框 */
+.lovart-search-input {
+  width: 100%;
+  background: #000;
+  border: none;
+  border-radius: 0;
+  padding: 4px 0;
+  color: #fff;
+  font-size: 10px;
+  outline: none;
+  letter-spacing: 0.3px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lovart-search-input::placeholder {
+  color: #666;
+}
+
+/* 预设列表 - 紧凑无间距 */
+.lovart-preset-list {
+  max-height: 180px;
+  overflow-y: auto;
+  padding: 0;
+}
+
+/* 滚动条 - 极简 */
+.lovart-preset-list::-webkit-scrollbar {
+  width: 2px;
+}
+
+.lovart-preset-list::-webkit-scrollbar-track {
+  background: #111;
+}
+
+.lovart-preset-list::-webkit-scrollbar-thumb {
+  background: #444;
+}
+
+/* 预设项 - 无边框，紧凑，悬停反转 */
+.lovart-preset-item {
+  padding: 4px 8px;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background 0.05s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lovart-preset-item:hover {
+  background: #222;
+}
+
+/* 数字键提示 - 极简方框 */
+.lovart-key-hint {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+  font-size: 8px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 预设文本 */
+.lovart-preset-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 搜索高亮 - 下划线标记 */
+.lovart-preset-text mark {
+  background: transparent;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: #888;
+  padding: 0;
+}
+
+/* 空消息 */
+.lovart-empty-message {
+  padding: 12px;
+  text-align: center;
+  color: #666;
+  font-size: 10px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 更多提示 */
+.lovart-more-hint {
+  padding: 3px;
+  text-align: center;
+  color: #555;
+  font-size: 9px;
+  border-top: 1px solid #222;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== 浅色主题（纯白） ==================== */
+
+.lovart-presets-panel.lovart-light-theme {
+  background: #ffffff;
+  border-color: #ccc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.lovart-light-theme .lovart-search-container {
+  border-bottom-color: #eee;
+}
+
+.lovart-light-theme .lovart-search-input {
+  background: #fff;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lovart-light-theme .lovart-search-input::placeholder {
+  color: #999;
+}
+
+.lovart-light-theme .lovart-preset-item {
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+}
+
+.lovart-light-theme .lovart-preset-item:hover {
+  background: #f5f5f5;
+}
+
+.lovart-light-theme .lovart-key-hint {
+  border-color: #ccc;
+  color: #999;
+}
+
+.lovart-light-theme .lovart-preset-text {
+  color: #000;
+}
+
+.lovart-light-theme .lovart-preset-text mark {
+  color: #000;
+  text-decoration-color: #999;
+}
+
+.lovart-light-theme .lovart-empty-message {
+  color: #999;
+}
+
+.lovart-light-theme .lovart-more-hint {
+  color: #aaa;
+  border-top-color: #eee;
+}

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lovart Quick Presets - 浏览器扩展开发文档</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      line-height: 1.8;
+      color: #e0e0e0;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: rgba(26, 26, 42, 0.9);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 40px;
+      font-size: 1.1em;
+    }
+
+    h2 {
+      font-size: 1.6em;
+      margin: 40px 0 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #667eea;
+      color: #667eea;
+    }
+
+    h3 {
+      font-size: 1.3em;
+      margin: 25px 0 15px;
+      color: #a78bfa;
+    }
+
+    h4 {
+      font-size: 1.1em;
+      margin: 20px 0 10px;
+      color: #818cf8;
+    }
+
+    p {
+      margin: 10px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 15px 0;
+      padding-left: 25px;
+    }
+
+    li {
+      margin: 8px 0;
+    }
+
+    .highlight-box {
+      background: rgba(102, 126, 234, 0.1);
+      border-left: 4px solid #667eea;
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .warning-box {
+      background: rgba(239, 68, 68, 0.1);
+      border-left: 4px solid #ef4444;
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .success-box {
+      background: rgba(34, 197, 94, 0.1);
+      border-left: 4px solid #22c55e;
+      padding: 15px 20px;
+      margin: 20px 0;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .code-block {
+      background: #0d1117;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 15px 0;
+      overflow-x: auto;
+      font-family: 'Fira Code', 'Consolas', monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .code-block code {
+      color: #e6edf3;
+    }
+
+    .keyword { color: #ff7b72; }
+    .string { color: #a5d6ff; }
+    .comment { color: #8b949e; }
+    .function { color: #d2a8ff; }
+    .variable { color: #ffa657; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    th {
+      background: rgba(102, 126, 234, 0.2);
+      font-weight: 600;
+      color: #a78bfa;
+    }
+
+    tr:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .file-tree {
+      background: #0d1117;
+      border-radius: 8px;
+      padding: 20px;
+      font-family: monospace;
+      margin: 15px 0;
+    }
+
+    .file-tree .folder { color: #79c0ff; }
+    .file-tree .file { color: #a5d6ff; }
+    .file-tree .indent { margin-left: 20px; }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+      margin: 20px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #667eea, #764ba2);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin: 20px 0;
+      padding: 15px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 8px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 20px;
+      width: 10px;
+      height: 10px;
+      background: #667eea;
+      border-radius: 50%;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 15px;
+      font-size: 0.85em;
+      margin: 2px;
+    }
+
+    .tag-html { background: #e34f26; color: white; }
+    .tag-js { background: #f7df1e; color: black; }
+    .tag-css { background: #1572b6; color: white; }
+    .tag-chrome { background: #4285f4; color: white; }
+
+    .footer {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #666;
+    }
+
+    .footer .cat {
+      font-size: 1.2em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Lovart Quick Presets</h1>
+    <p class="subtitle">浏览器扩展开发文档 | Chrome Extension Development Guide</p>
+
+    <!-- 项目概述 -->
+    <h2>一、项目概述</h2>
+    <p>
+      <strong>Lovart Quick Presets</strong> 是一款专为 Lovart.ai 用户设计的浏览器扩展，旨在提升视频生成指令的输入效率。
+      用户只需点击输入框，即可从预设列表中快速选择常用指令，告别重复打字的烦恼。
+    </p>
+
+    <div class="highlight-box">
+      <strong>核心功能：</strong>
+      <ul>
+        <li>点击输入框自动弹出预设指令面板</li>
+        <li>支持 9 个预设指令（可扩展）</li>
+        <li>支持 Agent、图像生成器、视频生成器三种模式</li>
+        <li>支持 Esc 键和点击外部关闭弹窗</li>
+        <li>支持自定义预设（通过 chrome.storage）</li>
+      </ul>
+    </div>
+
+    <!-- 开发背景 -->
+    <h2>二、开发背景与问题解决</h2>
+
+    <h3>2.1 需求来源</h3>
+    <p>
+      Lovart.ai 是一个 AI 设计平台，提供三种创作模式：Agent（智能体）、图像生成器和视频生成器。
+      用户在输入框中输入设计需求时，经常需要重复输入相似的指令，如"自然真实"、"展示侧面"等。
+      本扩展旨在解决这一痛点。
+    </p>
+
+    <h3>2.2 遇到的核心问题</h3>
+    <div class="warning-box">
+      <strong>问题描述：</strong>扩展在 Agent 模式和图像生成器模式下正常工作，但在<strong>视频生成器模式</strong>下弹窗失败。
+    </div>
+
+    <h4>问题分析过程：</h4>
+    <div class="timeline">
+      <div class="timeline-item">
+        <strong>第一步：页面结构分析</strong>
+        <p>使用 Playwright 浏览器自动化工具访问 Lovart.ai 的 Canvas 页面，分析三种模式的输入框结构。</p>
+      </div>
+      <div class="timeline-item">
+        <strong>第二步：发现差异</strong>
+        <p>通过 DOM 快照对比发现，三种模式的输入框结构完全不同。</p>
+      </div>
+      <div class="timeline-item">
+        <strong>第三步：定位根因</strong>
+        <p>原代码的选择器只能匹配 <code>textbox</code> 类型元素，无法识别视频模式的 <code>contenteditable</code> 元素。</p>
+      </div>
+    </div>
+
+    <h4>三种模式输入框对比：</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>模式</th>
+          <th>输入框类型</th>
+          <th>data-testid</th>
+          <th>元素特征</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Agent</td>
+          <td>textbox</td>
+          <td><code>agent-message-input</code></td>
+          <td>Lexical 编辑器，有 <code>role="textbox"</code></td>
+        </tr>
+        <tr>
+          <td>图像生成器</td>
+          <td>textbox</td>
+          <td><code>agent-message-input</code></td>
+          <td>Lexical 编辑器，有 <code>role="textbox"</code></td>
+        </tr>
+        <tr>
+          <td><strong>视频生成器</strong></td>
+          <td>DIV</td>
+          <td><code>video-prompt-input</code></td>
+          <td><code>contenteditable="true"</code>，无 <code>role</code> 属性</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>2.3 解决方案</h3>
+    <div class="success-box">
+      <strong>修复方案：</strong>
+      <ol>
+        <li>添加视频模式专用选择器 <code>[data-testid="video-prompt-input"]</code></li>
+        <li>增强 <code>findInputElement</code> 函数，支持视频模式容器检测</li>
+        <li>改进 <code>insertText</code> 函数，完善 contenteditable 元素的文本插入逻辑</li>
+      </ol>
+    </div>
+
+    <!-- 技术架构 -->
+    <h2>三、技术架构与实现思路</h2>
+
+    <h3>3.1 技术栈</h3>
+    <p>
+      <span class="tag tag-chrome">Chrome Extension Manifest V3</span>
+      <span class="tag tag-js">JavaScript</span>
+      <span class="tag tag-css">CSS</span>
+      <span class="tag tag-html">HTML</span>
+    </p>
+
+    <h3>3.2 文件结构</h3>
+    <div class="file-tree">
+      <div class="folder">lovart-quick-presets/</div>
+      <div class="indent file">├── manifest.json        <span style="color:#8b949e;"># 扩展配置文件</span></div>
+      <div class="indent file">├── content.js          <span style="color:#8b949e;"># 内容脚本（核心逻辑）</span></div>
+      <div class="indent file">├── styles.css          <span style="color:#8b949e;"># 弹窗样式</span></div>
+      <div class="indent file">├── popup.html          <span style="color:#8b949e;"># 扩展弹窗（设置页面）</span></div>
+      <div class="indent file">├── popup.js            <span style="color:#8b949e;"># 弹窗脚本</span></div>
+      <div class="indent file">├── icons/              <span style="color:#8b949e;"># 扩展图标</span></div>
+      <div class="indent file">└── README.md           <span style="color:#8b949e;"># 使用说明</span></div>
+    </div>
+
+    <h3>3.3 核心实现思路</h3>
+
+    <h4>3.3.1 输入框检测机制</h4>
+    <p>采用多层选择器策略，按优先级匹配不同模式的输入框：</p>
+    <div class="code-block">
+      <code>
+<span class="keyword">const</span> INPUT_SELECTORS = [
+  <span class="comment">// 视频生成器模式（contenteditable div）</span>
+  <span class="string">'[data-testid="video-prompt-input"]'</span>,
+  <span class="comment">// Agent 模式（Lexical 编辑器 textbox）</span>
+  <span class="string">'[data-testid="agent-message-input"]'</span>,
+  <span class="comment">// 通用 Ant Design 选择器</span>
+  <span class="string">'textarea.ant-input'</span>,
+  <span class="string">'.ant-input'</span>,
+  <span class="comment">// contenteditable 元素（兜底）</span>
+  <span class="string">'[contenteditable="true"]'</span>
+];
+      </code>
+    </div>
+
+    <h4>3.3.2 事件监听机制</h4>
+    <p>使用事件捕获阶段监听 <code>focus</code> 事件，确保在输入框获得焦点时第一时间响应：</p>
+    <div class="code-block">
+      <code>
+<span class="comment">// 使用捕获阶段（第三个参数为 true）</span>
+document.<span class="function">addEventListener</span>(<span class="string">'focus'</span>, handleInputFocus, <span class="keyword">true</span>);
+document.<span class="function">addEventListener</span>(<span class="string">'keydown'</span>, handleKeydown, <span class="keyword">true</span>);
+document.<span class="function">addEventListener</span>(<span class="string">'mousedown'</span>, handleOutsideClick, <span class="keyword">true</span>);
+      </code>
+    </div>
+
+    <h4>3.3.3 文本插入机制</h4>
+    <p>针对不同类型的输入元素采用不同的插入策略：</p>
+    <ul>
+      <li><strong>textarea/input：</strong>直接操作 <code>value</code> 属性，触发 <code>input</code> 和 <code>change</code> 事件</li>
+      <li><strong>contenteditable：</strong>使用 <code>document.execCommand('insertText')</code> 或 Selection API</li>
+    </ul>
+
+    <h4>3.3.4 SPA 页面兼容</h4>
+    <p>使用 MutationObserver 监听 URL 变化，处理单页应用的路由切换：</p>
+    <div class="code-block">
+      <code>
+<span class="keyword">let</span> lastUrl = location.href;
+<span class="keyword">new</span> <span class="function">MutationObserver</span>(() => {
+  <span class="keyword">if</span> (location.href !== lastUrl) {
+    lastUrl = location.href;
+    <span class="function">hidePanel</span>();
+  }
+}).<span class="function">observe</span>(document.body, { subtree: <span class="keyword">true</span>, childList: <span class="keyword">true</span> });
+      </code>
+    </div>
+
+    <!-- 使用方法 -->
+    <h2>四、安装与使用方法</h2>
+
+    <h3>4.1 安装步骤</h3>
+    <ol>
+      <li>打开 Chrome 浏览器，访问 <code>chrome://extensions/</code></li>
+      <li>开启右上角的 <strong>"开发者模式"</strong></li>
+      <li>点击 <strong>"加载已解压的扩展程序"</strong></li>
+      <li>选择 <code>lovart-quick-presets</code> 文件夹</li>
+      <li>扩展安装成功后，浏览器工具栏会显示扩展图标</li>
+    </ol>
+
+    <h3>4.2 使用方法</h3>
+    <ol>
+      <li>访问 <a href="https://www.lovart.ai" target="_blank">Lovart.ai</a> 网站</li>
+      <li>进入 Canvas 页面或任意有输入框的页面</li>
+      <li>点击输入框，预设指令面板将自动弹出</li>
+      <li>点击所需指令，文本将自动插入输入框</li>
+    </ol>
+
+    <h3>4.3 快捷操作</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>操作</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>点击输入框</td>
+          <td>弹出预设指令面板</td>
+        </tr>
+        <tr>
+          <td>点击指令项</td>
+          <td>插入文本并关闭面板</td>
+        </tr>
+        <tr>
+          <td>按 <code>Esc</code> 键</td>
+          <td>关闭面板</td>
+        </tr>
+        <tr>
+          <td>点击面板外部</td>
+          <td>关闭面板</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 预设指令 -->
+    <h2>五、默认预设指令</h2>
+    <div class="code-block">
+      <code>
+<span class="keyword">const</span> DEFAULT_PRESETS = [
+  <span class="string">'自然真实，随机小幅度pose'</span>,
+  <span class="string">'自然真实'</span>,
+  <span class="string">'展示侧面'</span>,
+  <span class="string">'展示背面'</span>,
+  <span class="string">'双手叉腰'</span>,
+  <span class="string">'双手插在裤子口袋'</span>,
+  <span class="string">'双手插在外套口袋'</span>,
+  <span class="string">'双臂交互在胸前'</span>,
+  <span class="string">'固定镜头'</span>
+];
+      </code>
+    </div>
+
+    <!-- 核心代码 -->
+    <h2>六、核心代码详解</h2>
+
+    <h3>6.1 manifest.json 配置</h3>
+    <div class="code-block">
+      <code>
+{
+  <span class="string">"manifest_version"</span>: <span class="variable">3</span>,
+  <span class="string">"name"</span>: <span class="string">"Lovart Quick Presets"</span>,
+  <span class="string">"version"</span>: <span class="string">"1.0.0"</span>,
+  <span class="string">"description"</span>: <span class="string">"Lovart.ai 快捷指令选择器"</span>,
+  <span class="string">"permissions"</span>: [<span class="string">"storage"</span>],
+  <span class="string">"content_scripts"</span>: [{
+    <span class="string">"matches"</span>: [<span class="string">"https://www.lovart.ai/*"</span>],
+    <span class="string">"css"</span>: [<span class="string">"styles.css"</span>],
+    <span class="string">"js"</span>: [<span class="string">"content.js"</span>],
+    <span class="string">"run_at"</span>: <span class="string">"document_idle"</span>
+  }]
+}
+      </code>
+    </div>
+
+    <h3>6.2 输入框查找函数</h3>
+    <div class="code-block">
+      <code>
+<span class="keyword">function</span> <span class="function">findInputElement</span>(target) {
+  <span class="comment">// 优先检查特定的 data-testid</span>
+  <span class="keyword">const</span> specificSelectors = [
+    <span class="string">'[data-testid="video-prompt-input"]'</span>,
+    <span class="string">'[data-testid="agent-message-input"]'</span>
+  ];
+
+  <span class="keyword">for</span> (<span class="keyword">const</span> selector <span class="keyword">of</span> specificSelectors) {
+    <span class="keyword">if</span> (target.<span class="function">matches</span>(selector)) <span class="keyword">return</span> target;
+    <span class="keyword">if</span> (target.<span class="function">closest</span>(selector)) <span class="keyword">return</span> target.<span class="function">closest</span>(selector);
+  }
+
+  <span class="comment">// 检查视频模式的输入区域容器</span>
+  <span class="keyword">const</span> videoContainer = target.<span class="function">closest</span>(<span class="string">'[class*="flex-col"][class*="gap-1"]'</span>);
+  <span class="keyword">if</span> (videoContainer) {
+    <span class="keyword">const</span> videoInput = videoContainer.<span class="function">querySelector</span>(<span class="string">'[data-testid="video-prompt-input"]'</span>);
+    <span class="keyword">if</span> (videoInput) <span class="keyword">return</span> videoInput;
+  }
+
+  <span class="keyword">return</span> <span class="keyword">null</span>;
+}
+      </code>
+    </div>
+
+    <h3>6.3 文本插入函数</h3>
+    <div class="code-block">
+      <code>
+<span class="keyword">function</span> <span class="function">insertText</span>(text) {
+  <span class="keyword">if</span> (!currentInput) <span class="keyword">return</span>;
+
+  <span class="keyword">if</span> (currentInput.tagName === <span class="string">'TEXTAREA'</span> || currentInput.tagName === <span class="string">'INPUT'</span>) {
+    <span class="comment">// textarea/input 处理</span>
+    currentInput.value += text;
+    currentInput.<span class="function">dispatchEvent</span>(<span class="keyword">new</span> <span class="function">Event</span>(<span class="string">'input'</span>, { bubbles: <span class="keyword">true</span> }));
+  } <span class="keyword">else</span> {
+    <span class="comment">// contenteditable 处理</span>
+    currentInput.<span class="function">focus</span>();
+    document.<span class="function">execCommand</span>(<span class="string">'insertText'</span>, <span class="keyword">false</span>, text);
+    currentInput.<span class="function">dispatchEvent</span>(<span class="keyword">new</span> <span class="function">InputEvent</span>(<span class="string">'input'</span>, {
+      bubbles: <span class="keyword">true</span>,
+      inputType: <span class="string">'insertText'</span>,
+      data: text
+    }));
+  }
+}
+      </code>
+    </div>
+
+    <!-- 注意事项 -->
+    <h2>七、注意事项与最佳实践</h2>
+
+    <div class="warning-box">
+      <strong>注意事项：</strong>
+      <ul>
+        <li>本扩展仅支持 Chrome 和 Edge 浏览器（Chromium 内核）</li>
+        <li>如果 Lovart.ai 页面结构发生变化，可能需要更新选择器</li>
+        <li>扩展仅在 <code>lovart.ai</code> 域名下生效</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box">
+      <strong>最佳实践：</strong>
+      <ul>
+        <li>使用 <code>data-testid</code> 选择器优先，比 class 选择器更稳定</li>
+        <li>事件监听使用捕获阶段，避免被其他代码阻止</li>
+        <li>插入文本后触发原生事件，确保页面框架感知变化</li>
+        <li>使用 MutationObserver 处理 SPA 路由变化</li>
+      </ul>
+    </div>
+
+    <!-- 后续迭代 -->
+    <h2>八、后续迭代方向</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>版本</th>
+          <th>功能</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>v1.1</td>
+          <td>支持自定义预设管理（添加/编辑/删除）</td>
+        </tr>
+        <tr>
+          <td>v1.2</td>
+          <td>支持快捷键触发（如 Alt+P）</td>
+        </tr>
+        <tr>
+          <td>v1.3</td>
+          <td>支持预设分组/分类管理</td>
+        </tr>
+        <tr>
+          <td>v2.0</td>
+          <td>支持多网站（其他 AI 设计平台）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 页脚 -->
+    <div class="footer">
+      <p class="cat">Made with &#x1f495; by 幽浮喵</p>
+      <p>Document Version: 1.0 | 2026-04-01</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Lovart Quick Presets - 图标生成器</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 40px;
+      text-align: center;
+    }
+    h1 { margin-bottom: 20px; }
+    .icons { display: flex; gap: 20px; justify-content: center; margin: 20px 0; }
+    .icon-box { text-align: center; }
+    canvas { border-radius: 8px; }
+    .size { color: #888; margin-top: 8px; }
+    button {
+      margin: 20px;
+      padding: 12px 24px;
+      background: #4a9eff;
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #3a8eef; }
+    .instruction {
+      color: #888;
+      font-size: 12px;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lovart Quick Presets 图标生成器</h1>
+  <div class="icons">
+    <div class="icon-box"><canvas id="icon16" width="16" height="16"></canvas><div class="size">16px</div></div>
+    <div class="icon-box"><canvas id="icon32" width="32" height="32"></canvas><div class="size">32px</div></div>
+    <div class="icon-box"><canvas id="icon48" width="48" height="48"></canvas><div class="size">48px</div></div>
+    <div class="icon-box"><canvas id="icon128" width="128" height="128"></canvas><div class="size">128px</div></div>
+  </div>
+  <button onclick="downloadAll()">下载全部图标</button>
+  <div class="instruction">
+    将下载的图标文件放入 icons/ 目录：<br>
+    icon-16.png, icon-32.png, icon-48.png, icon-128.png
+  </div>
+
+  <script>
+    // 绘制图标
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const scale = size / 128;
+
+      // 背景
+      ctx.fillStyle = '#1a1a1a';
+      ctx.fillRect(0, 0, size, size);
+
+      // 圆角矩形背景
+      const radius = 12 * scale;
+      ctx.fillStyle = '#2a2a2a';
+      ctx.beginPath();
+      ctx.roundRect(4*scale, 4*scale, size-8*scale, size-8*scale, radius);
+      ctx.fill();
+
+      // 闪电图标（代表"快速"）
+      ctx.fillStyle = '#4a9eff';
+      ctx.beginPath();
+      // 闪电形状
+      const cx = size / 2;
+      const cy = size / 2;
+      ctx.moveTo(cx - 8*scale, cy - 20*scale);
+      ctx.lineTo(cx + 12*scale, cy - 20*scale);
+      ctx.lineTo(cx + 4*scale, cy);
+      ctx.lineTo(cx + 16*scale, cy);
+      ctx.lineTo(cx - 8*scale, cy + 28*scale);
+      ctx.lineTo(cx, cy + 8*scale);
+      ctx.lineTo(cx - 16*scale, cy + 8*scale);
+      ctx.closePath();
+      ctx.fill();
+
+      // 添加光泽效果
+      ctx.fillStyle = 'rgba(255,255,255,0.1)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 8*scale, cy - 20*scale);
+      ctx.lineTo(cx + 12*scale, cy - 20*scale);
+      ctx.lineTo(cx + 4*scale, cy);
+      ctx.lineTo(cx - 4*scale, cy);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 绘制所有尺寸
+    drawIcon(document.getElementById('icon16'), 16);
+    drawIcon(document.getElementById('icon32'), 32);
+    drawIcon(document.getElementById('icon48'), 48);
+    drawIcon(document.getElementById('icon128'), 128);
+
+    // 下载单个图标
+    function downloadIcon(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // 下载全部
+    function downloadAll() {
+      downloadIcon('icon16', 'icon-16.png');
+      setTimeout(() => downloadIcon('icon32', 'icon-32.png'), 100);
+      setTimeout(() => downloadIcon('icon48', 'icon-48.png'), 200);
+      setTimeout(() => downloadIcon('icon128', 'icon-128.png'), 300);
+    }
+  </script>
+</body>
+</html>

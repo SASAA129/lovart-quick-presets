@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+
+# Screenshots (if you don't want to commit them)
+screenshots/*.png
+!screenshots/.gitkeep
+
+# Build files (if any)
+dist/
+build/
