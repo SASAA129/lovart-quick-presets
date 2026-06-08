@@ -132,9 +132,8 @@
       return;
     }
 
-    const displayPresets = filteredPresets.slice(0, 9);
-
-    displayPresets.forEach((preset, index) => {
+    // 显示所有预设，列表可滚动
+    filteredPresets.forEach((preset, index) => {
       const itemEl = document.createElement('div');
       itemEl.className = 'lovart-preset-item';
       itemEl.dataset.index = index;
@@ -170,13 +169,6 @@
 
       presetList.appendChild(itemEl);
     });
-
-    if (filteredPresets.length > 9) {
-      const moreHint = document.createElement('div');
-      moreHint.className = 'lovart-more-hint';
-      moreHint.textContent = `+${filteredPresets.length - 9} 更多`;
-      presetList.appendChild(moreHint);
-    }
   }
 
   /**
